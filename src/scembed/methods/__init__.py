@@ -1,9 +1,8 @@
 """Integration methods for single-cell data comparison."""
 
 from .base import BaseIntegrationMethod
-from .cpu_methods import HVGMethod, LIGERMethod, PrecomputedEmbeddingMethod, ScanoramaMethod
+from .cpu_methods import HarmonyMethod, HVGMethod, LIGERMethod, PrecomputedEmbeddingMethod, ScanoramaMethod
 from .gpu_methods import (
-    HarmonyMethod,
     ResolVIMethod,
     SIMVIMethod,
     scANVIMethod,

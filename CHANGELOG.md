@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning][].
 
 ## [Unreleased]
 
+### Changed
+
+- `HarmonyMethod` runs Harmony 2 through `harmonypy>=2`, in the `cpu` extra, instead of Harmony 1 through harmony-pytorch: `use_gpu` is gone, `n_jobs` defaults to harmonypy's one thread per physical core of the CPUs the process may use, and `random_state` is new
+
 ### Added
 
 - `SIMVIMethod`, a wrapper for SIMVI's intrinsic latent; needs SIMVI's port to current scvi-tools from [quadbio/simvi](https://github.com/quadbio/simvi)

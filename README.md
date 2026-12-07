@@ -56,8 +56,8 @@ pip install git+https://github.com/quadbio/scembed.git@main
 The package uses optional dependency groups to minimize installation overhead:
 
 - **Base**: Core functionality (scanpy, scib-metrics, wandb)
-- **`[cpu]`**: CPU-only methods (e.g. LIGER, Scanorama)
-- **`[gpu]`**: GPU/torch-based methods (e.g. Harmony, scVI, scANVI, scPoli)
+- **`[cpu]`**: CPU-only methods (e.g. Harmony, LIGER, Scanorama)
+- **`[gpu]`**: GPU/torch-based methods (e.g. scVI, scANVI, scPoli)
 - **`[fast-metrics]`**: Accelerated evaluation with `faiss` and `RAPIDS` ⚡
 - **`[all]`**: All optional dependencies
 

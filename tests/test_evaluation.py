@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 
 from scembed.evaluation import IntegrationEvaluator
+from scembed.methods import HarmonyMethod
 from scembed.methods.cpu_methods import HVGMethod, PrecomputedEmbeddingMethod
-from scembed.methods.gpu_methods import HarmonyMethod
 
 
 @pytest.fixture(scope="module")

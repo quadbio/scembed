@@ -251,6 +251,62 @@ class LIGERMethod(BaseIntegrationMethod):
         self.adata.obsm[self.embedding_key] = embedding
 
 
+class HarmonyMethod(BaseIntegrationMethod):
+    """Harmony integration method.
+
+    Wrapper around Harmony :cite:`korsunsky2019fast` (harmonypy 2), run on the precomputed PCA.
+    """
+
+    def __init__(
+        self,
+        adata,
+        theta: float | None = None,
+        n_jobs: int | None = None,
+        random_state: int | None = None,
+        **kwargs,
+    ):
+        """
+        Initialize Harmony method.
+
+        For most input parameters, if None is passed, the default value from harmonypy will be used.
+
+        Parameters
+        ----------
+        adata
+            Annotated data object to integrate.
+        theta
+            Diversity clustering penalty parameter.
+        n_jobs
+            Number of CPU threads. If None, harmonypy uses one per physical core of the CPUs this process may run on.
+        random_state
+            Random seed.
+        """
+        super().__init__(adata, theta=theta, n_jobs=n_jobs, random_state=random_state, **kwargs)
+        self.theta = theta
+        self.n_jobs = n_jobs
+        self.random_state = random_state
+
+    def fit(self):
+        """Fit Harmony - no explicit fitting needed."""
+        if self.pca_key not in self.adata.obsm:
+            raise ValueError(f"PCA embedding '{self.pca_key}' not found in adata.obsm. Run PCA first.")
+        self.is_fitted = True
+
+    def transform(self):
+        """Apply Harmony integration."""
+        check_deps("harmonypy")
+        import harmonypy
+
+        harmony_params = self._filter_none_params(
+            {"theta": self.theta, "ncores": self.n_jobs, "random_state": self.random_state}
+        )
+        result = harmonypy.run_harmony(
+            self.adata.obsm[self.pca_key], self.adata.obs, self.batch_key, verbose=False, **harmony_params
+        )
+        # harmonypy 2 returns cells x PCs
+        self.adata.obsm[self.embedding_key] = np.asarray(result.Z_corr)
+
+
 class HVGMethod(BaseIntegrationMethod):
     """Highly Variable Genes method using scanpy.
 
