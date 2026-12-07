@@ -71,8 +71,8 @@ INSTALL_HINTS = types.SimpleNamespace(
     # Integration methods - CPU
     pyliger="To use LIGER integration, install pyliger: pip install pyliger",
     scanorama="To use Scanorama integration, install scanorama: pip install scanorama",
+    harmonypy="To use Harmony integration, install harmonypy>=2: pip install 'harmonypy>=2'",
     # Integration methods - GPU
-    harmony_pytorch="To use GPU-accelerated Harmony, install harmony-pytorch: pip install harmony-pytorch",
     scvi_tools="To use scVI-tools methods (scVI, scANVI), install scvi-tools: pip install scvi-tools",
     scviva_tools="To use ResolVI or scVIVA, install scviva-tools: pip install scviva-tools",
     scarches="To use scPoli integration, install scarches: pip install scarches",
@@ -93,10 +93,8 @@ CHECKERS = {
     # Integration methods - CPU
     "pyliger": Checker("pyliger", vmin="0.2.0", install_hint=INSTALL_HINTS.pyliger),
     "scanorama": Checker("scanorama", vmin="1.7.0", install_hint=INSTALL_HINTS.scanorama),
+    "harmonypy": Checker("harmonypy", vmin="2.0", install_hint=INSTALL_HINTS.harmonypy),
     # Integration methods - GPU
-    "harmony-pytorch": Checker(
-        "harmony", package_name="harmony-pytorch", vmin=None, install_hint=INSTALL_HINTS.harmony_pytorch
-    ),
     "scvi-tools": Checker("scvi", package_name="scvi-tools", vmin="1.0.0", install_hint=INSTALL_HINTS.scvi_tools),
     "scviva-tools": Checker(
         "scviva", package_name="scviva-tools", vmin="0.1.7", install_hint=INSTALL_HINTS.scviva_tools

@@ -1,11 +1,18 @@
 """Tests for CPU-based integration methods."""
 
 import sys
+import types
 
 import numpy as np
 import pytest
 
-from scembed.methods.cpu_methods import HVGMethod, LIGERMethod, PrecomputedEmbeddingMethod, ScanoramaMethod
+from scembed.methods.cpu_methods import (
+    HarmonyMethod,
+    HVGMethod,
+    LIGERMethod,
+    PrecomputedEmbeddingMethod,
+    ScanoramaMethod,
+)
 
 
 class TestPrecomputedEmbeddingMethod:
@@ -29,6 +36,50 @@ class TestPrecomputedEmbeddingMethod:
         np.testing.assert_array_equal(
             method.adata.obsm[method.embedding_key], method.adata.obsm[method.source_embedding_key]
         )
+
+
+class TestHarmonyMethod:
+    """Test suite for HarmonyMethod."""
+
+    @pytest.mark.parametrize("theta", [None, 5.0])
+    def test_harmony_method(self, pbmc_data, theta):
+        """The embedding is harmonypy's own, cells x PCs."""
+        harmonypy = pytest.importorskip("harmonypy")
+
+        method = HarmonyMethod(pbmc_data, theta=theta, random_state=0)
+
+        assert method.theta == theta
+        assert not method.is_fitted
+
+        method.fit_transform()
+
+        assert method.is_fitted
+        expected = harmonypy.run_harmony(
+            pbmc_data.obsm["X_pca"],
+            pbmc_data.obs,
+            method.batch_key,
+            random_state=0,
+            verbose=False,
+            **({} if theta is None else {"theta": theta}),
+        ).Z_corr
+        np.testing.assert_allclose(method.adata.obsm[method.embedding_key], expected)
+
+    @pytest.mark.parametrize("n_jobs,random_state", [(None, None), (2, 7)])
+    def test_harmony_params(self, pbmc_data, monkeypatch, n_jobs, random_state):
+        """Settings left at None fall back to harmonypy's defaults."""
+        harmonypy = pytest.importorskip("harmonypy")
+
+        captured = {}
+
+        def fake_run_harmony(X, obs, vars_use, **kwargs):
+            captured.update(kwargs)
+            return types.SimpleNamespace(Z_corr=X)
+
+        monkeypatch.setattr(harmonypy, "run_harmony", fake_run_harmony)
+        HarmonyMethod(pbmc_data, n_jobs=n_jobs, random_state=random_state).fit_transform()
+
+        assert captured.get("ncores") == n_jobs
+        assert captured.get("random_state") == random_state
 
 
 class TestLIGERMethod:
