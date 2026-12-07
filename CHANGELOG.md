@@ -10,9 +10,13 @@ and this project adheres to [Semantic Versioning][].
 
 ## [Unreleased]
 
+## [v0.3.0]
+
 ### Changed
 
 - `HarmonyMethod` runs Harmony 2 through `harmonypy>=2`, in the `cpu` extra, instead of Harmony 1 through harmony-pytorch: `use_gpu` is gone, `n_jobs` defaults to harmonypy's one thread per physical core of the CPUs the process may use, and `random_state` is new
+
+## [v0.2.0]
 
 ### Added
 
