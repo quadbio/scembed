@@ -12,6 +12,7 @@ through [scIB metrics][], and aggregates W&B sweep results produced via
 ## Trust Order
 
 When sources disagree:
+
 1. PR description and changed code
 2. This file (`AGENTS.md`)
 3. `REVIEW_GUIDE.md`
@@ -57,16 +58,16 @@ the source-of-truth map above.
   the optional package. This is what gives users a clear error when an extra
   is missing.
 - Optional install extras and the methods they enable:
-  - **`[cpu]`** — `harmonypy`, `pyliger`, `scanorama`. Used by `HarmonyMethod`,
-    `LIGERMethod`, `ScanoramaMethod`. (`HVGMethod` and `PrecomputedEmbeddingMethod` need
-    no extra.)
-  - **`[gpu]`** — `scvi-tools`, `scviva-tools`, `scarches`,
-    `torch`. Used by `scVIMethod`, `scANVIMethod`,
-    `scVIVAMethod`, `ResolVIMethod`, `scPoliMethod`. **`ResolVIMethod` and
+    - **`[cpu]`** — `harmonypy`, `pyliger`, `scanorama`. Used by `HarmonyMethod`,
+      `LIGERMethod`, `ScanoramaMethod`. (`HVGMethod` and `PrecomputedEmbeddingMethod` need
+      no extra.)
+    - **`[gpu]`** — `scvi-tools`, `scviva-tools`, `scarches`,
+      `torch`. Used by `scVIMethod`, `scANVIMethod`,
+      `scVIVAMethod`, `ResolVIMethod`, `scPoliMethod`. **`ResolVIMethod` and
     `scVIVAMethod` depend on `scviva-tools`, `scPoliMethod` on `scarches`.**
-  - **No extra** — `SIMVIMethod` needs `simvi` from quadbio/simvi, a port
-    to current scvi-tools (not on PyPI), and `torch-geometric`.
-  - **`[fast-metrics]`** — `faiss-cpu`, `rapids-singlecell`.
+    - **No extra** — `SIMVIMethod` needs `simvi` from quadbio/simvi, a port
+      to current scvi-tools (not on PyPI), and `torch-geometric`.
+    - **`[fast-metrics]`** — `faiss-cpu`, `rapids-singlecell`.
 - W&B SDK version differences are isolated in helper methods inside
   `aggregation.py`. Don't sprinkle SDK-version checks elsewhere.
 - Public API is whatever `src/scembed/__init__.py` exports
